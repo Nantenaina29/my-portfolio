@@ -300,3 +300,18 @@ section p {
     color: white;
     text-align: center;
 }
+.container {
+    width: 90%; /* fa tsy 1200px */
+    margin: auto;
+  }
+/* Pour mobile */
+@media screen and (max-width: 768px) {
+    .navbar {
+      flex-direction: column;
+    }
+    .portfolio-item {
+      width: 100%;
+      margin-bottom: 20px;
+    }
+  }
+    

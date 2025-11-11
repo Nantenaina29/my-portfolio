@@ -219,6 +219,11 @@ header:hover {
     margin: 0;
     font-size: 1.8em;
 }
+.container {
+    width: 90%; /* fa tsy 1200px */
+    margin: auto;
+  }
+  
 
 .header-info p {
     margin: 2px 0 0 0;
@@ -313,3 +318,14 @@ header:hover {
         margin: 0;
     }
 }
+/* Pour mobile */
+@media screen and (max-width: 768px) {
+    .navbar {
+      flex-direction: column;
+    }
+    .portfolio-item {
+      width: 100%;
+      margin-bottom: 20px;
+    }
+  }
+  
