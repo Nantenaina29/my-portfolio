@@ -1,0 +1,302 @@
+/* ===== Body ===== */
+body {
+    margin: 0;
+    font-family: 'Comic Sans MS', sans-serif;
+    background-color: #283e5b;
+    color: #333;
+    transition: background 0.5s ease;
+}
+
+/* ===== Header ===== */
+header {
+    text-align: center;
+    padding: 1px 1px;
+    background-color: #4b79a1;
+    color: white;
+    transition: background-color 0.5s ease;
+}
+header h1 {
+    margin: 0;
+    font-size: 3em;
+}
+
+header p {
+    font-size: 1.2em;
+    margin-top: 10px;
+}
+
+header:hover {
+    background-color: #283e5b;
+}
+/* Container ho an'ny cercle sy anarana */
+.header-left {
+    display: flex;
+    align-items: center;
+    justify-content: center; /* mba eo afovoany ilay ensemble */
+    gap: 20px;               /* elanelana eo amin'ny cercle sy h1 */
+}
+
+/* Cercle / Sary profil */
+.profile-pic {
+    width: 5cm;               /* diametre 3cm */
+    height: 6cm;
+    border-radius: 50%; 
+    background-image: url('images/adari.jpg'); /* sary ao amin'ny folder images */
+    background-size: cover;        /* mifanaraka amin'ny cercle ny sary */
+    background-position: center;   /* afovoany ny sary */
+    border: 2px solid white;       /* optional: manome contour */
+}
+/* Cercle ho an'ny profil */
+.profile-circle {
+    width: 3cm;             /* diametre 3 cm */
+    height: 3cm;
+    border-radius: 50%;     /* cercle parfait */
+    overflow: hidden;
+    margin: 0 auto 10px;    /* eo afovoany sy misy elanelana ambany */
+}
+
+.profile-circle img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;      /* mitazona proportion sary */
+    display: block;
+}
+
+
+
+
+/* ===== Navigation ===== */
+nav {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    background-color: #f5f5f5;
+    padding: 15px 0;
+    box-shadow: 0px 2px 5px rgba(0,0,0,0.1);
+}
+
+nav a {
+    text-decoration: none;
+    color: #333;
+    font-weight: bold;
+    position: relative;
+    transition: color 0.3s;
+}
+
+nav a::after {
+    content: '';
+    display: block;
+    width: 0;
+    height: 2px;
+    background: #4b79a1;
+    transition: width 0.3s;
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+}
+
+nav a:hover {
+    color: #4b79a1;
+}
+
+nav a:hover::after {
+    width: 100%;
+}
+
+/* ===== Section ===== */
+section {
+    padding: 60px 20px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+section h2 {
+    font-size: 2em;
+    margin-bottom: 20px;
+    text-align: center;
+    color: #adc4d8;
+}
+section h3{
+    font-size: 2em;
+    margin-bottom: 10px;
+    text-align: center;
+    color: black;
+}
+
+
+section p {
+    line-height: 1.6;
+    text-align: center;
+    margin-bottom: 20px;
+    color:black;
+
+}
+.hero {
+    width: 100%;
+    height: 60vh; /* avy eo amin'ny 60vh ho 80vh mba ho lehibe kokoa */
+   
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+    padding: 0 20px;
+
+    background-size: cover;       /* sary manarona ny container */
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: scroll; /* raha tiana hitoetra rehefa scroll */
+
+    position: relative;
+    animation: slideBG 15s infinite; /* slider automatique */
+    margin-bottom: 1cm;
+}
+
+/* Overlay maizina mba ho mazava ny texte */
+.hero::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.4);
+    z-index: 1;
+}
+
+.hero h2, .hero p {
+    position: relative;
+    z-index: 2;
+}
+
+/* Slider keyframes - tsy ao anatiny selector! */
+@keyframes slideBG {
+    0% { background-image: url('images/eau.jpg'); }
+    33% { background-image: url('images/france.jpg'); }
+    66% { background-image: url('images/plage.jpg'); }
+    66% { background-image: url('images/paris.jpg'); }
+    100% { background-image: url('images/eau.jpg'); }
+}
+
+
+
+.portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); /* 4 items amin'ny tsipika iray */
+    gap: 10px; /* kely kokoa ny elanelana */
+}
+
+/* Card style */
+.portfolio-item {
+    background-color: #adc4d8;;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.portfolio-item:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+.portfolio-item img {
+    width: 100%;
+    height: 150px; /* hampihena ny sary */
+    object-fit: cover;
+}
+
+.portfolio-item img:hover {
+    transform: scale(1.05);
+}
+
+.portfolio-item div {
+    padding: 15px;
+    text-align: center;
+}
+
+.portfolio-item h3 {
+    margin: 10px ;
+    color: #283e5b;
+}
+
+.portfolio-item p {
+    font-size: 0.95em;
+    color: #555;
+}
+.contact-section {
+    text-align: center;
+    background-color: #283e5b;
+    padding: 50px 20px;
+    color: white;
+}
+
+.contact-section h2 {
+    font-size: 2em;
+    margin-bottom: 30px;
+    color: #e1ebf5;
+}
+
+/* Container des éléments de contact */
+.contact-info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px; /* elanelana kely fotsiny eo amin'ny lignes */
+}
+.contact-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 auto;
+    display: inline-block;
+    text-align: left;
+}
+.contact-list li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 1.1em;
+    margin-bottom: 12px;
+    color: white;
+    transition: color 0.3s ease;
+}
+
+/* Contact individuel (icon + texte) */
+.contact-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px; /* mampihena ny elanelana eo amin'ny logo sy texte */
+}
+
+.contact-item img {
+    width: 24px;
+    height: 24px;
+    vertical-align: middle;
+    border-radius: 50%; /* raha tianao boribory kely ny logo */
+}
+
+.contact-item p,
+.contact-item a {
+    margin: 0;
+    font-size: 1.1em;
+    color: white;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.contact-item a:hover {
+    color: #d3dce6;
+}
+#main-header {
+    width: 100%;
+    height: 400px; /* azo ovaina araka ny ilaina */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    text-align: center;
+}
